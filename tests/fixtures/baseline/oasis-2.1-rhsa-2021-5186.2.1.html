@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style></style>
+  <style></style>
+  <style></style>
+  <meta charset="utf-8" />
+</head>
+
+<body>
+  <h1>RHSA-2021:5186: Red Hat Security Advisory: OpenShift Container Platform 4.6.52 security update</h1>
+
+  <table>
+    <tr>
+      <td>Publisher: Red Hat Product Security</td>
+      <td>Document category: csaf_deprecated_security_advisory</td>
+    </tr>
+    <tr>
+      <td>Initial release date: 2021-12-16T22:34:00Z</td>
+      <td>Engine: Red Hat SDEngine 3.4.3</td>
+    </tr>
+    <tr>
+      <td>Current release date: 2021-12-16T22:34:00Z</td>
+      <td>Build Date: 2022-03-23T20:31:00Z</td>
+    </tr>
+    <tr>
+      <td>Current version: 1</td>
+      <td>Status: final</td>
+    </tr>
+    <tr>
+      <td>CVSS Base Score: 0</td>
+      <td>Severity:
+         <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;">Critical</a>
+        
+      </td>
+    </tr>
+    <tr>
+      <td>Original language: </td>
+      <td>Language: en</td>
+    </tr>
+    <tr>
+      <td colspan="2">Also referred to: </td>
+    </tr>
+  </table>
+
+
+    <h2>Topic</h2>
+    
+    <p><p>Red Hat OpenShift Container Platform release 4.6.52 is now available with
+updates to packages and images that fix several bugs and add enhancements.</p>
+<p>Red Hat Product Security has rated this update as having a security impact of Critical. A Common Vulnerability Scoring System (CVSS) base score, which gives a detailed severity rating, is available for each vulnerability from the CVE link(s) in the References section.</p></p>
+
+
+  <h2>Details</h2>
+  
+  <p><p>Red Hat OpenShift Container Platform is Red Hat's cloud computing
+Kubernetes application platform solution designed for on-premise or private
+cloud deployments.</p>
+<p>Security Fix(es):</p>
+<ul>
+<li>
+<p>kube-reporting/hive: Incomplete fix for log4j CVE-2021-44228 and CVE-2021-45046 (CVE-2021-4125)</p>
+</li>
+<li>
+<p>log4j: Remote code execution in Log4j 1.x when application is configured to use JMSAppender (CVE-2021-4104)</p>
+</li>
+</ul>
+<p>For more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.</p></p>
+
+
+
+  <h2>Vulnerabilities</h2>
+    <h3>CVE-2021-4104 log4j: Remote code execution in Log4j 1.x when application is configured to use JMSAppender (CVE-2021-4104)</h3>
+
+
+     <b>Vulnerability Description</b>
+     <p>log4j: Remote code execution in Log4j 1.x when application is configured to use JMSAppender</p>
+
+
+    <table>
+      <h4>CWE's</h4>
+      <tr>
+        <td>CWE-20:Improper Input Validation:4.6</td>
+      </tr>
+        <tr>
+          <th>Discovery date:</th>
+          <td>2021-12-13T00:00:00Z</td>
+        </tr>
+        <tr>
+          <th>Disclosure date:</th>
+          <td>2021-12-10T00:00:00Z</td>
+        </tr>
+    </table>
+
+    <h4>Product status</h4>
+
+
+
+    <h5>Known not affected</h5>
+    <ul>
+        <li>
+          openshift4&#x2F;ose-metering-ansible-operator-bundle:v4.6.0.202112161349.p0.gd74112d.assembly.art3595-1 as a component of Red Hat OpenShift Container Platform 4.6
+        </li>
+        <li>
+          openshift4&#x2F;ose-metering-ansible-operator:v4.6.0-202112161349.p0.gd74112d.assembly.art3595 as a component of Red Hat OpenShift Container Platform 4.6
+        </li>
+    </ul>
+
+
+    <h5>Fixed</h5>
+    <ul>
+        <li>openshift4&#x2F;ose-metering-hive:v4.6.0-202112160147.p0.gf139e12.assembly.stream as a component of Red Hat OpenShift Container Platform 4.6</li>
+    </ul>
+
+
+
+
+      <h4>Remediations</h4>
+
+        <h5>Vendor fix</h5>
+        <p><p>For OpenShift Container Platform 4.6 see the following documentation, which
+will be updated shortly for this release, for important instructions on how
+to upgrade your cluster and fully apply this asynchronous errata update:</p>
+<p><a href="https://docs.openshift.com/container-platform/4.6/release_notes/ocp-4-6-release-notes.html">https://docs.openshift.com/container-platform/4.6/release_notes/ocp-4-6-release-notes.html</a></p>
+<p>Details on how to access this content are available at
+<a href="https://docs.openshift.com/container-platform/4.6/updating/updating-cluster-cli.html">https://docs.openshift.com/container-platform/4.6/updating/updating-cluster-cli.html</a></p></p>
+          <h6>For products:</h6>
+          <ul>
+            <li>openshift4&#x2F;ose-metering-hive:v4.6.0-202112160147.p0.gf139e12.assembly.stream as a component of Red Hat OpenShift Container Platform 4.6</li>
+            <li>openshift4&#x2F;ose-metering-ansible-operator-bundle:v4.6.0.202112161349.p0.gd74112d.assembly.art3595-1 as a component of Red Hat OpenShift Container Platform 4.6</li>
+            <li>openshift4&#x2F;ose-metering-ansible-operator:v4.6.0-202112161349.p0.gd74112d.assembly.art3595 as a component of Red Hat OpenShift Container Platform 4.6</li>
+          </ul>
+        <p>
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186</a>
+</p>
+
+
+      <h4>References</h4>
+      <ul>
+
+          <li><p><a href="https://github.com/apache/logging-log4j2/pull/608#issuecomment-990494126">https://github.com/apache/logging-log4j2/pull/608#issuecomment-990494126</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;github.com&#x2F;apache&#x2F;logging-log4j2&#x2F;pull&#x2F;608#issuecomment-990494126">https:&#x2F;&#x2F;github.com&#x2F;apache&#x2F;logging-log4j2&#x2F;pull&#x2F;608#issuecomment-990494126</a>
+</li>
+
+          <li><p><a href="https://github.com/apache/logging-log4j2/pull/608#issuecomment-991723301">https://github.com/apache/logging-log4j2/pull/608#issuecomment-991723301</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;github.com&#x2F;apache&#x2F;logging-log4j2&#x2F;pull&#x2F;608#issuecomment-991723301">https:&#x2F;&#x2F;github.com&#x2F;apache&#x2F;logging-log4j2&#x2F;pull&#x2F;608#issuecomment-991723301</a>
+</li>
+
+          <li><p><a href="https://lists.apache.org/thread/0x4zvtq92yggdgvwfgsftqrj4xx5w0nx">https://lists.apache.org/thread/0x4zvtq92yggdgvwfgsftqrj4xx5w0nx</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;lists.apache.org&#x2F;thread&#x2F;0x4zvtq92yggdgvwfgsftqrj4xx5w0nx">https:&#x2F;&#x2F;lists.apache.org&#x2F;thread&#x2F;0x4zvtq92yggdgvwfgsftqrj4xx5w0nx</a>
+</li>
+
+          <li><p><a href="https://www.openwall.com/lists/oss-security/2021/12/13/1">https://www.openwall.com/lists/oss-security/2021/12/13/1</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;www.openwall.com&#x2F;lists&#x2F;oss-security&#x2F;2021&#x2F;12&#x2F;13&#x2F;1">https:&#x2F;&#x2F;www.openwall.com&#x2F;lists&#x2F;oss-security&#x2F;2021&#x2F;12&#x2F;13&#x2F;1</a>
+</li>
+
+          <li>CVE-2021-4104  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4104">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4104</a>
+</li>
+
+          <li>bz#2031667: CVE-2021-4104 log4j: Remote code execution in Log4j 1.x when application is configured to use JMSAppender  (external)
+  <a href="https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2031667">https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2031667</a>
+</li>
+      </ul>
+
+      <h4>Threats</h4>
+
+        <h5>Impact (2021-12-13T00:00:00Z)</h5>
+        <p>Moderate</p>
+
+
+
+
+    <h3>CVE-2021-4125 kube-reporting&#x2F;hive: Incomplete fix for log4j CVE-2021-44228 and CVE-2021-45046 (CVE-2021-4125)</h3>
+
+
+     <b>Vulnerability Description</b>
+     <p>kube-reporting/hive: Incomplete fix for log4j CVE-2021-44228 and CVE-2021-45046</p>
+
+
+    <table>
+      <h4>CWE's</h4>
+        <tr>
+          <th>Discovery date:</th>
+          <td>2021-12-16T00:00:00Z</td>
+        </tr>
+        <tr>
+          <th>Disclosure date:</th>
+          <td>2021-12-16T00:00:00Z</td>
+        </tr>
+    </table>
+
+    <h4>Product status</h4>
+
+
+
+    <h5>Known not affected</h5>
+    <ul>
+        <li>
+          openshift4&#x2F;ose-metering-ansible-operator-bundle:v4.6.0.202112161349.p0.gd74112d.assembly.art3595-1 as a component of Red Hat OpenShift Container Platform 4.6
+        </li>
+        <li>
+          openshift4&#x2F;ose-metering-ansible-operator:v4.6.0-202112161349.p0.gd74112d.assembly.art3595 as a component of Red Hat OpenShift Container Platform 4.6
+        </li>
+    </ul>
+
+
+    <h5>Fixed</h5>
+    <ul>
+        <li>openshift4&#x2F;ose-metering-hive:v4.6.0-202112160147.p0.gf139e12.assembly.stream as a component of Red Hat OpenShift Container Platform 4.6</li>
+    </ul>
+
+
+
+
+      <h4>Remediations</h4>
+
+        <h5>Vendor fix</h5>
+        <p><p>For OpenShift Container Platform 4.6 see the following documentation, which
+will be updated shortly for this release, for important instructions on how
+to upgrade your cluster and fully apply this asynchronous errata update:</p>
+<p><a href="https://docs.openshift.com/container-platform/4.6/release_notes/ocp-4-6-release-notes.html">https://docs.openshift.com/container-platform/4.6/release_notes/ocp-4-6-release-notes.html</a></p>
+<p>Details on how to access this content are available at
+<a href="https://docs.openshift.com/container-platform/4.6/updating/updating-cluster-cli.html">https://docs.openshift.com/container-platform/4.6/updating/updating-cluster-cli.html</a></p></p>
+          <h6>For products:</h6>
+          <ul>
+            <li>openshift4&#x2F;ose-metering-hive:v4.6.0-202112160147.p0.gf139e12.assembly.stream as a component of Red Hat OpenShift Container Platform 4.6</li>
+            <li>openshift4&#x2F;ose-metering-ansible-operator-bundle:v4.6.0.202112161349.p0.gd74112d.assembly.art3595-1 as a component of Red Hat OpenShift Container Platform 4.6</li>
+            <li>openshift4&#x2F;ose-metering-ansible-operator:v4.6.0-202112161349.p0.gd74112d.assembly.art3595 as a component of Red Hat OpenShift Container Platform 4.6</li>
+          </ul>
+        <p>
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186</a>
+</p>
+
+
+      <h4>References</h4>
+      <ul>
+
+          <li><p><a href="https://access.redhat.com/security/cve/CVE-2021-44228">https://access.redhat.com/security/cve/CVE-2021-44228</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-44228">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-44228</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/security/cve/CVE-2021-45046">https://access.redhat.com/security/cve/CVE-2021-45046</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-45046">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-45046</a>
+</li>
+
+          <li>CVE-2021-4125  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4125">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4125</a>
+</li>
+
+          <li>bz#2033121: CVE-2021-4125 kube-reporting/hive: Incomplete fix for log4j CVE-2021-44228 and CVE-2021-45046  (external)
+  <a href="https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2033121">https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2033121</a>
+</li>
+      </ul>
+
+      <h4>Threats</h4>
+
+        <h5>Impact (2021-12-16T00:00:00Z)</h5>
+        <p>Critical</p>
+
+
+
+
+
+
+
+    <h2>Red Hat Product Security</h2>
+    <p>Namespace: https:&#x2F;&#x2F;www.redhat.com</p>
+
+<p><p><a href="https://access.redhat.com/security/team/contact/">https://access.redhat.com/security/team/contact/</a></p></p>
+
+
+    <p></p>
+
+
+    <h2>References</h2>
+    <ul>
+
+          <li><p><a href="https://access.redhat.com/errata/RHSA-2021:5186">https://access.redhat.com/errata/RHSA-2021:5186</a></p>  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5186</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/security/updates/classification/#critical">https://access.redhat.com/security/updates/classification/#critical</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#critical">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#critical</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/security/vulnerabilities/RHSB-2021-009">https://access.redhat.com/security/vulnerabilities/RHSB-2021-009</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;vulnerabilities&#x2F;RHSB-2021-009">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;vulnerabilities&#x2F;RHSB-2021-009</a>
+</li>
+
+          <li>Canonical URL  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2021&#x2F;rhsa-2021_5186.json">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2021&#x2F;rhsa-2021_5186.json</a>
+</li>
+    </ul>
+
+  <h2>Revision history</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Version</th>
+        <th>Date of the revision</th>
+        <th>Summary of the revision</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>1</td>
+          <td>2021-12-16T22:34:00Z</td>
+          <td>Current version</td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h2>Sharing rules</h2>
+    <p>
+    </p>
+    <p>
+        <b>TLP:CLEAR</b><br>
+        For the TLP version see: <a href="https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;">https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;</a>
+    </p>
+    <p>Copyright © 2022 Red Hat, Inc. All rights reserved.</p>
+
+
+    <h2>Terms of Use</h2>
+    
+    <p><p>This content is licensed under the Creative Commons Attribution 4.0 International License (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). If you distribute this content, or a modified version of it, you must provide attribution to Red Hat Inc. and provide a link to the original.</p></p>
+
+
+</body>
+
+</html>

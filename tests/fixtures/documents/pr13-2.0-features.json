@@ -1,0 +1,74 @@
+{
+  "document": {
+    "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+    "category": "csaf_base",
+    "csaf_version": "2.0",
+    "distribution": {
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "namespace": "https://example.com",
+      "contact_details": "Call us <script>1</script> & \"q\""
+    },
+    "tracking": {
+      "id": "ID-<1>",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2024-01-01T00:00:00Z",
+      "current_release_date": "2024-01-01T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2024-01-01T00:00:00Z",
+          "number": "1",
+          "summary": "Initial"
+        }
+      ]
+    },
+    "notes": [
+      {
+        "category": "general",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      }
+    ]
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "product_id": "P1",
+        "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "product_status": {
+        "known_affected": ["P1"],
+        "under_investigation": ["P1"]
+      },
+      "involvements": [
+        {
+          "party": "vendor",
+          "status": "in_progress",
+          "date": "2024-02-01T00:00:00Z",
+          "summary": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+        },
+        {
+          "party": "coordinator",
+          "status": "contact_attempted"
+        },
+        {
+          "party": "other",
+          "status": "not_contacted",
+          "summary": "<script>x</script>"
+        }
+      ]
+    }
+  ]
+}

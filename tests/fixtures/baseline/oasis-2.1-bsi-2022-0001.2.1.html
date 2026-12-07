@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style></style>
+  <style></style>
+  <style></style>
+  <meta charset="utf-8" />
+</head>
+
+<body>
+  <h1>BSI-2022-0001: CVRF-CSAF-Converter: XML External Entities Vulnerability</h1>
+
+  <table>
+    <tr>
+      <td>Publisher: Bundesamt für Sicherheit in der Informationstechnik</td>
+      <td>Document category: csaf_security_advisory</td>
+    </tr>
+    <tr>
+      <td>Initial release date: 2022-03-17T13:03:42.105Z</td>
+      <td>Engine: Secvisogram 1.12.1</td>
+    </tr>
+    <tr>
+      <td>Current release date: 2022-03-17T13:03:42.105Z</td>
+      <td>Build Date: 2022-03-17T13:09:42.105Z</td>
+    </tr>
+    <tr>
+      <td>Current version: 1</td>
+      <td>Status: final</td>
+    </tr>
+    <tr>
+      <td>CVSSv3.1 Base Score: 6.1</td>
+      <td>Severity:
+        
+         Moderate
+      </td>
+    </tr>
+    <tr>
+      <td>Original language: </td>
+      <td>Language: en-US</td>
+    </tr>
+    <tr>
+      <td colspan="2">Also referred to: </td>
+    </tr>
+  </table>
+
+
+
+  <h2>Vulnerabilities</h2>
+    <h3> (CVE-2022-27193)</h3>
+
+
+     <b>Vulnerability description</b>
+     <p>CSAF Tools CVRF-CSAF-Converter 1.0.0-rc1 resolves XML External Entities (XXE). This leads to the inclusion of arbitrary (local) file content into the generated output document. An attacker can exploit this to disclose information from the system running the converter.</p>
+
+
+    <table>
+      <h4>CWE's</h4>
+      <tr>
+        <td>CWE-611:Improper Restriction of XML External Entity Reference:4.6</td>
+      </tr>
+    </table>
+
+    <h4>Product status</h4>
+    <h5>Known affected</h5>
+    <table>
+
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>CVSS Version</th>
+          <th>CVSS-Vector</th>
+          <th>CVSS Base Score</th>
+        </tr>
+      </thead>      <tbody>
+
+          <tr>
+            <td>CSAF Tools CVRF-CSAF-Converter 1.0.0-alpha</td>
+            <td>3.1</td>
+            <td>CVSS:3.1&#x2F;AV:L&#x2F;AC:L&#x2F;PR:N&#x2F;UI:R&#x2F;S:U&#x2F;C:H&#x2F;I:N&#x2F;A:L&#x2F;E:F&#x2F;RL:O&#x2F;RC:C</td>
+            <td>6.1</td>
+          </tr>
+          <tr>
+            <td>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev1</td>
+            <td>3.1</td>
+            <td>CVSS:3.1&#x2F;AV:L&#x2F;AC:L&#x2F;PR:N&#x2F;UI:R&#x2F;S:U&#x2F;C:H&#x2F;I:N&#x2F;A:L&#x2F;E:F&#x2F;RL:O&#x2F;RC:C</td>
+            <td>6.1</td>
+          </tr>
+          <tr>
+            <td>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev2</td>
+            <td>3.1</td>
+            <td>CVSS:3.1&#x2F;AV:L&#x2F;AC:L&#x2F;PR:N&#x2F;UI:R&#x2F;S:U&#x2F;C:H&#x2F;I:N&#x2F;A:L&#x2F;E:F&#x2F;RL:O&#x2F;RC:C</td>
+            <td>6.1</td>
+          </tr>
+          <tr>
+            <td>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev3</td>
+            <td>3.1</td>
+            <td>CVSS:3.1&#x2F;AV:L&#x2F;AC:L&#x2F;PR:N&#x2F;UI:R&#x2F;S:U&#x2F;C:H&#x2F;I:N&#x2F;A:L&#x2F;E:F&#x2F;RL:O&#x2F;RC:C</td>
+            <td>6.1</td>
+          </tr>
+          <tr>
+            <td>CSAF Tools CVRF-CSAF-Converter 1.0.0-rc1</td>
+            <td>3.1</td>
+            <td>CVSS:3.1&#x2F;AV:L&#x2F;AC:L&#x2F;PR:N&#x2F;UI:R&#x2F;S:U&#x2F;C:H&#x2F;I:N&#x2F;A:L&#x2F;E:F&#x2F;RL:O&#x2F;RC:C</td>
+            <td>6.1</td>
+          </tr>      </tbody>
+    </table>
+
+
+
+
+
+    <h5>Fixed</h5>
+    <ul>
+        <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-rc2</li>
+    </ul>
+
+    <h5>First fixed</h5>
+    <ul>
+        <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-rc2</li>
+    </ul>
+
+
+
+      <h4>Remediations</h4>
+
+        <h5>Vendor fix (2022-03-14T13:10:55.000+01:00)</h5>
+        <p>Update to the latest version of the product. At least version 1.0.0-rc2</p>
+          <h6>For products:</h6>
+          <ul>
+            <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-alpha</li>
+            <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev1</li>
+            <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev2</li>
+            <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-dev3</li>
+            <li>CSAF Tools CVRF-CSAF-Converter 1.0.0-rc1</li>
+          </ul>
+        <p>
+  <a href="https:&#x2F;&#x2F;github.com&#x2F;csaf-tools&#x2F;CVRF-CSAF-Converter&#x2F;releases&#x2F;tag&#x2F;1.0.0-rc2">https:&#x2F;&#x2F;github.com&#x2F;csaf-tools&#x2F;CVRF-CSAF-Converter&#x2F;releases&#x2F;tag&#x2F;1.0.0-rc2</a>
+</p>
+
+    <h4>Acknowledgments</h4>
+    <ul>
+
+        <li>Damian Pfammatter from Cyber-Defense Campus  for Finding and reporting the vulnerability</li>
+    </ul>
+
+
+
+
+
+
+
+
+
+    <h2>Bundesamt für Sicherheit in der Informationstechnik</h2>
+    <p>Namespace: https:&#x2F;&#x2F;www.bsi.bund.de</p>
+    <p></p>
+
+
+
+  <h2>Revision history</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Version</th>
+        <th>Date of the revision</th>
+        <th>Summary of the revision</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>1</td>
+          <td>2022-03-17T13:03:42.105Z</td>
+          <td>Initial revision</td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h2>Sharing rules</h2>
+    <p>
+    </p>
+    <p>
+        <b>TLP:CLEAR</b><br>
+        For the TLP version see: <a href="https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;">https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;</a>
+    </p>
+    <p></p>
+
+
+</body>
+
+</html>

@@ -1,0 +1,98 @@
+{
+  "document": {
+    "category": "Test Report",
+    "csaf_version": "2.0",
+    "distribution": {
+      "tlp": {
+        "label": "AMBER"
+      }
+    },
+    "lang": "de",
+    "publisher": {
+      "category": "other",
+      "name": "Secvisogram Automated Tester",
+      "namespace": "https://github.com/secvisogram/secvisogram"
+    },
+    "references": [
+      {
+        "category": "self",
+        "summary": "A canonical URL.",
+        "url": "https://example.com/security/data/csaf/2024/oasis_csaf_tc-1.json"
+      }
+    ],
+    "title": "Minimal valid",
+    "tracking": {
+      "current_release_date": "2021-01-14T00:00:00.000Z",
+      "id": "oasis_csaf_tc-1",
+      "initial_release_date": "2021-01-14T00:00:00.000Z",
+      "revision_history": [
+        {
+          "date": "2021-01-14T00:00:00.000Z",
+          "number": "1",
+          "summary": "Summary"
+        }
+      ],
+      "status": "draft",
+      "version": "1"
+    }
+  },
+  "product_tree": {
+    "branches": [
+      {
+        "category": "vendor",
+        "name": "Example Company",
+        "branches": [
+          {
+            "category": "product_name",
+            "name": "Product A",
+            "branches": [
+              {
+                "category": "product_version",
+                "name": "1.0",
+                "product": {
+                  "name": "Product A 1.0",
+                  "product_id": "CSAFPID-0001"
+                }
+              },
+              {
+                "category": "product_version",
+                "name": "1.1",
+                "product": {
+                  "name": "Product A 1.1",
+                  "product_id": "CSAFPID-0002"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "product_groups": [
+      {
+        "group_id": "CSAFGID-0001",
+        "summary": "Test group",
+        "product_ids": ["CSAFPID-0001", "CSAFPID-0002"]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "cve": "CVE-1970-0001",
+      "notes": [
+        {
+          "category": "summary",
+          "text": "Vulnerability summary"
+        }
+      ],
+      "product_status": {
+        "known_not_affected": ["CSAFPID-0001", "CSAFPID-0002"]
+      },
+      "flags": [
+        {
+          "label": "component_not_present",
+          "group_ids": ["CSAFGID-0001"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style></style>
+  <style></style>
+  <style></style>
+  <meta charset="utf-8" />
+</head>
+
+<body>
+  <h1>RHSA-2022:0011: Red Hat Security Advisory: telnet security update</h1>
+
+  <table>
+    <tr>
+      <td>Publisher: Red Hat Product Security</td>
+      <td>Document category: csaf_security_advisory</td>
+    </tr>
+    <tr>
+      <td>Initial release date: 2022-01-04T08:38:00Z</td>
+      <td>Engine: Red Hat SDEngine 3.4.3</td>
+    </tr>
+    <tr>
+      <td>Current release date: 2022-01-04T08:38:00Z</td>
+      <td>Build Date: 2022-03-23T20:31:00Z</td>
+    </tr>
+    <tr>
+      <td>Current version: 1</td>
+      <td>Status: final</td>
+    </tr>
+    <tr>
+      <td>CVSSv3.1 Base Score: 0</td>
+      <td>Severity:
+         <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;">Important</a>
+        
+      </td>
+    </tr>
+    <tr>
+      <td>Original language: </td>
+      <td>Language: en</td>
+    </tr>
+    <tr>
+      <td colspan="2">Also referred to: </td>
+    </tr>
+  </table>
+
+
+    <h2>Topic</h2>
+    
+    <p><p>An update for telnet is now available for Red Hat Enterprise Linux 7.6 Advanced Update Support, Red Hat Enterprise Linux 7.6 Telco Extended Update Support, and Red Hat Enterprise Linux 7.6 Update Services for SAP Solutions.</p>
+<p>Red Hat Product Security has rated this update as having a security impact of Important. A Common Vulnerability Scoring System (CVSS) base score, which gives a detailed severity rating, is available for each vulnerability from the CVE link(s) in the References section.</p></p>
+
+
+  <h2>Details</h2>
+  
+  <p><p>Telnet is a popular protocol for logging in to remote systems over the Internet. The telnet-server packages include a telnet service that supports remote logins into the host machine. The telnet service is disabled by default.</p>
+<p>Security Fix(es):</p>
+<ul>
+<li>telnet-server: no bounds checks in nextitem() function allows to remotely execute arbitrary code (CVE-2020-10188)</li>
+</ul>
+<p>For more details about the security issue(s), including the impact, a CVSS score, acknowledgments, and other related information, refer to the CVE page(s) listed in the References section.</p></p>
+
+
+
+  <h2>Vulnerabilities</h2>
+    <h3>CVE-2020-10188 telnet-server: no bounds checks in nextitem() function allows to remotely execute arbitrary code (CVE-2020-10188)</h3>
+
+
+     <b>Vulnerability Description</b>
+     <p>telnet-server: no bounds checks in nextitem() function allows to remotely execute arbitrary code</p>
+
+
+    <table>
+      <tr>
+        <th>CWE:</th>
+        <td>CWE-119:Improper Restriction of Operations within the Bounds of a Memory Buffer</td>
+      </tr>
+        <tr>
+          <th>Discovery date:</th>
+          <td>2020-03-06T00:00:00Z</td>
+        </tr>
+        <tr>
+          <th>Release date:</th>
+          <td>2020-02-28T00:00:00Z</td>
+        </tr>
+    </table>
+
+    <h4>Product status</h4>
+
+
+
+
+
+    <h5>Fixed</h5>
+    <ul>
+        <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+        <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+        <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-debuginfo-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-server-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+        <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+        <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+        <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+    </ul>
+
+
+
+      <h4>Remediations</h4>
+
+        <h5>Vendor fix</h5>
+        <p><p>For details on how to apply this update, which includes the changes described in this advisory, refer to:</p>
+<p><a href="https://access.redhat.com/articles/11258">https://access.redhat.com/articles/11258</a></p></p>
+          <h6>For products:</h6>
+          <ul>
+            <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+            <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+            <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server AUS (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-debuginfo-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-server-1:0.17-65.el7_6.ppc64le as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server E4S (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.src as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+            <li>telnet-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+            <li>telnet-debuginfo-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+            <li>telnet-server-1:0.17-65.el7_6.x86_64 as a component of Red Hat Enterprise Linux Server TUS (v. 7.6)</li>
+          </ul>
+        <p>
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2022:0011">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2022:0011</a>
+</p>
+
+
+
+      <h4>References</h4>
+      <ul>
+
+          <li>CVE-2020-10188  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2020-10188">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2020-10188</a>
+</li>
+
+          <li>bz#1811673: CVE-2020-10188 telnet-server: no bounds checks in nextitem() function allows to remotely execute arbitrary code  (external)
+  <a href="https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;1811673">https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;1811673</a>
+</li>
+      </ul>
+
+      <h4>Threats</h4>
+
+        <h5>Impact (2020-03-06T00:00:00Z)</h5>
+        <p>Important</p>
+
+
+
+
+    <h2>Red Hat Product Security</h2>
+    <p>Namespace: https:&#x2F;&#x2F;www.redhat.com</p>
+    <p>https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;team&#x2F;contact&#x2F;</p>
+    <p></p>
+
+    <h2>References</h2>
+    <ul>
+
+          <li><p><a href="https://access.redhat.com/errata/RHSA-2022:0011">https://access.redhat.com/errata/RHSA-2022:0011</a></p>  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2022:0011">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2022:0011</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/security/updates/classification/#important">https://access.redhat.com/security/updates/classification/#important</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#important">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#important</a>
+</li>
+
+          <li>Canonical URL  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2022&#x2F;rhsa-2022_0011.json">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2022&#x2F;rhsa-2022_0011.json</a>
+</li>
+    </ul>
+
+  <h2>Revision history</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Version</th>
+        <th>Date of the revision</th>
+        <th>Summary of the revision</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>1</td>
+          <td>2022-01-04T08:38:00Z</td>
+          <td>Current version</td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h2>Sharing rules</h2>
+    <p>
+        <b>TLP:WHITE</b><br>
+        For the TLP version see: <a href="https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;">https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;</a>
+    </p>
+    <p>Copyright © 2022 Red Hat, Inc. All rights reserved.</p>
+
+
+    <h2>Terms of Use</h2>
+    
+    <p><p>This content is licensed under the Creative Commons Attribution 4.0 International License (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). If you distribute this content, or a modified version of it, you must provide attribution to Red Hat Inc. and provide a link to the original.</p></p>
+
+
+</body>
+
+</html>

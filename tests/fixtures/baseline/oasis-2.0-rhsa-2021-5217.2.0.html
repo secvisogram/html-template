@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <style></style>
+  <style></style>
+  <style></style>
+  <meta charset="utf-8" />
+</head>
+
+<body>
+  <h1>RHSA-2021:5217: Red Hat Security Advisory: Red Hat Single Sign-On 7.5.0 security update</h1>
+
+  <table>
+    <tr>
+      <td>Publisher: Red Hat Product Security</td>
+      <td>Document category: csaf_security_advisory</td>
+    </tr>
+    <tr>
+      <td>Initial release date: 2021-12-20T16:16:00Z</td>
+      <td>Engine: Red Hat SDEngine 3.4.3</td>
+    </tr>
+    <tr>
+      <td>Current release date: 2021-12-20T16:16:00Z</td>
+      <td>Build Date: 2022-03-23T20:31:00Z</td>
+    </tr>
+    <tr>
+      <td>Current version: 1</td>
+      <td>Status: final</td>
+    </tr>
+    <tr>
+      <td>CVSSv3.1 Base Score: 0</td>
+      <td>Severity:
+         <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;">Important</a>
+        
+      </td>
+    </tr>
+    <tr>
+      <td>Original language: </td>
+      <td>Language: en</td>
+    </tr>
+    <tr>
+      <td colspan="2">Also referred to: </td>
+    </tr>
+  </table>
+
+
+    <h2>Topic</h2>
+    
+    <p><p>A security update is now available for Red Hat Single Sign-On 7.5 from the Customer Portal.</p>
+<p>Red Hat Product Security has rated this update as having a security impact of Important. A Common Vulnerability Scoring System (CVSS) base score, which gives a detailed severity rating, is available for each vulnerability from the CVE link(s) in the References section.</p></p>
+
+
+  <h2>Details</h2>
+  
+  <p><p>Red Hat Single Sign-On 7.5 is a standalone server, based on the Keycloak project, that provides authentication and standards-based single sign-on capabilities for web and mobile applications.</p>
+<p>This is an asynchronous patch for Red Hat Single Sign-On 7.5, and includes one security fix.</p>
+<p>Security Fix:</p>
+<ul>
+<li>keycloak: Incorrect authorization allows unpriviledged users to create other users (CVE-2021-4133)</li>
+</ul>
+<p>For more details about the security issue(s), including the impact, a CVSS score, and other related information, refer to the CVE page(s) listed in the References section.</p></p>
+
+
+
+  <h2>Vulnerabilities</h2>
+    <h3>CVE-2021-4133 Keycloak: Incorrect authorization allows unpriviledged users to create other users (CVE-2021-4133)</h3>
+
+
+     <b>Vulnerability Description</b>
+     <p>Keycloak: Incorrect authorization allows unpriviledged users to create other users</p>
+
+
+    <table>
+      <tr>
+        <th>CWE:</th>
+        <td>CWE-863:Incorrect Authorization</td>
+      </tr>
+        <tr>
+          <th>Discovery date:</th>
+          <td>2021-12-17T00:00:00Z</td>
+        </tr>
+        <tr>
+          <th>Release date:</th>
+          <td>2021-12-16T17:05:00Z</td>
+        </tr>
+    </table>
+
+    <h4>Product status</h4>
+
+
+
+
+
+    <h5>Fixed</h5>
+    <ul>
+        <li>Red Hat Single Sign-On</li>
+    </ul>
+
+
+
+      <h4>Remediations</h4>
+
+        <h5>Vendor fix</h5>
+        <p><p>Before applying the update, back up your existing installation, including all applications, configuration files, databases and database settings, and so on.</p>
+<p>The References section of this erratum contains a download link (you must log in to download the update).</p></p>
+          <h6>For products:</h6>
+          <ul>
+            <li>Red Hat Single Sign-On</li>
+          </ul>
+        <p>
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5217">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5217</a>
+</p>
+
+    <h4>Acknowledgments</h4>
+    <ul>
+
+        <li>Grzegorz Sobański from MLabs </li>
+    </ul>
+
+
+      <h4>References</h4>
+      <ul>
+
+          <li><p><a href="https://github.com/keycloak/keycloak/issues/9247">https://github.com/keycloak/keycloak/issues/9247</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;issues&#x2F;9247">https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;issues&#x2F;9247</a>
+</li>
+
+          <li><p><a href="https://github.com/keycloak/keycloak/security/advisories/GHSA-83x4-9cwr-5487">https://github.com/keycloak/keycloak/security/advisories/GHSA-83x4-9cwr-5487</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;security&#x2F;advisories&#x2F;GHSA-83x4-9cwr-5487">https:&#x2F;&#x2F;github.com&#x2F;keycloak&#x2F;keycloak&#x2F;security&#x2F;advisories&#x2F;GHSA-83x4-9cwr-5487</a>
+</li>
+
+          <li>CVE-2021-4133  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4133">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;cve&#x2F;CVE-2021-4133</a>
+</li>
+
+          <li>bz#2033602: CVE-2021-4133 Keycloak: Incorrect authorization allows unpriviledged users to create other users  (external)
+  <a href="https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2033602">https:&#x2F;&#x2F;bugzilla.redhat.com&#x2F;show_bug.cgi?id&#x3D;2033602</a>
+</li>
+      </ul>
+
+      <h4>Threats</h4>
+
+        <h5>Impact (2021-12-17T00:00:00Z)</h5>
+        <p>Important</p>
+
+
+
+
+    <h2>Red Hat Product Security</h2>
+    <p>Namespace: https:&#x2F;&#x2F;www.redhat.com</p>
+    <p>https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;team&#x2F;contact&#x2F;</p>
+    <p></p>
+
+    <h2>References</h2>
+    <ul>
+
+          <li><p><a href="https://access.redhat.com/errata/RHSA-2021:5217">https://access.redhat.com/errata/RHSA-2021:5217</a></p>  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5217">https:&#x2F;&#x2F;access.redhat.com&#x2F;errata&#x2F;RHSA-2021:5217</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/security/updates/classification/#important">https://access.redhat.com/security/updates/classification/#important</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#important">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;updates&#x2F;classification&#x2F;#important</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/jbossnetwork/restricted/listSoftware.html?downloadType=securityPatches&amp;product=core.service.rhsso&amp;version=7.5">https://access.redhat.com/jbossnetwork/restricted/listSoftware.html?downloadType=securityPatches&amp;product=core.service.rhsso&amp;version=7.5</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;jbossnetwork&#x2F;restricted&#x2F;listSoftware.html?downloadType&#x3D;securityPatches&amp;product&#x3D;core.service.rhsso&amp;version&#x3D;7.5">https:&#x2F;&#x2F;access.redhat.com&#x2F;jbossnetwork&#x2F;restricted&#x2F;listSoftware.html?downloadType&#x3D;securityPatches&amp;product&#x3D;core.service.rhsso&amp;version&#x3D;7.5</a>
+</li>
+
+          <li><p><a href="https://access.redhat.com/documentation/en-us/red_hat_single_sign-on/7.5/">https://access.redhat.com/documentation/en-us/red_hat_single_sign-on/7.5/</a></p>  (external)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;documentation&#x2F;en-us&#x2F;red_hat_single_sign-on&#x2F;7.5&#x2F;">https:&#x2F;&#x2F;access.redhat.com&#x2F;documentation&#x2F;en-us&#x2F;red_hat_single_sign-on&#x2F;7.5&#x2F;</a>
+</li>
+
+          <li>Canonical URL  (self)
+  <a href="https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2021&#x2F;rhsa-2021_5217.json">https:&#x2F;&#x2F;access.redhat.com&#x2F;security&#x2F;data&#x2F;csaf&#x2F;beta&#x2F;2021&#x2F;rhsa-2021_5217.json</a>
+</li>
+    </ul>
+
+  <h2>Revision history</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Version</th>
+        <th>Date of the revision</th>
+        <th>Summary of the revision</th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <td>1</td>
+          <td>2021-12-20T16:16:00Z</td>
+          <td>Current version</td>
+        </tr>
+    </tbody>
+  </table>
+
+    <h2>Sharing rules</h2>
+    <p>
+        <b>TLP:WHITE</b><br>
+        For the TLP version see: <a href="https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;">https:&#x2F;&#x2F;www.first.org&#x2F;tlp&#x2F;</a>
+    </p>
+    <p>Copyright © 2022 Red Hat, Inc. All rights reserved.</p>
+
+
+    <h2>Terms of Use</h2>
+    
+    <p><p>This content is licensed under the Creative Commons Attribution 4.0 International License (<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a>). If you distribute this content, or a modified version of it, you must provide attribution to Red Hat Inc. and provide a link to the original.</p></p>
+
+
+</body>
+
+</html>
