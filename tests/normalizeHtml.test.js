@@ -9,10 +9,16 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(a)).toBe(normalizeHtml(b))
   })
 
-  it('does not treat a missing space between inline elements as whitespace-only', () => {
-    expect(normalizeHtml('<b>a</b> <i>b</i>')).not.toBe(
-      normalizeHtml('<b>a</b><i>b</i>'),
+  it('ignores whitespace between two tags', () => {
+    expect(normalizeHtml('<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>')).toBe(
+      normalizeHtml('<ul><li>a</li><li>b</li></ul>'),
     )
+  })
+
+  it('does not ignore whitespace between text and a tag', () => {
+    expect(normalizeHtml('a <b>b</b>')).not.toBe(normalizeHtml('a<b>b</b>'))
+    expect(normalizeHtml('<b>a</b> b')).not.toBe(normalizeHtml('<b>a</b>b'))
+    expect(normalizeHtml('<p>a b</p>')).not.toBe(normalizeHtml('<p>ab</p>'))
   })
 
   it('treats outputs that differ in content as different', () => {
@@ -27,6 +33,12 @@ describe('normalizeHtml', () => {
     const literals = '<a href="a/b?c=d">`</a>'
 
     expect(normalizeHtml(entities)).toBe(normalizeHtml(literals))
+  })
+
+  it('treats &quot; and &#34; as equal', () => {
+    expect(normalizeHtml('<a title="&quot;x&quot;">&quot;</a>')).toBe(
+      normalizeHtml('<a title="&#34;x&#34;">&#34;</a>'),
+    )
   })
 
   it('does not decode other entities', () => {

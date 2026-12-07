@@ -1,0 +1,98 @@
+[
+  {
+    "document": "app-secure-href-01",
+    "title": "# href (valid)",
+    "url": "#example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-02",
+    "title": "http href (valid)",
+    "url": "http://example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-03",
+    "title": "https href (valid)",
+    "url": "https://example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-04",
+    "title": "mailto href (valid)",
+    "url": "mailto:user@example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-05",
+    "title": "mailto href with slashes (valid)",
+    "url": "mailto://user@example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-06",
+    "title": "tel href (valid)",
+    "url": "tel:+493023125000",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-07",
+    "title": "tel href with slashes (valid)",
+    "url": "tel://+493023125000",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-08",
+    "title": "ftp href (valid)",
+    "url": "ftp://example.com",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-09",
+    "title": "data href (MIME-type png) (valid)",
+    "url": "data:image/png;base64,dGVzdA==",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-10",
+    "title": "data href (MIME-type jpeg) (valid)",
+    "url": "data:image/jpeg;base64,dGVzdA==",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-11",
+    "title": "data href (MIME-type gif) (valid)",
+    "url": "data:image/gif;base64,dGVzdA==",
+    "valid": true
+  },
+  {
+    "document": "app-secure-href-12",
+    "title": "sftp href (invalid)",
+    "url": "sftp://example.com",
+    "valid": false
+  },
+  {
+    "document": "app-secure-href-13",
+    "title": "ws href (invalid)",
+    "url": "ws://example.com",
+    "valid": false
+  },
+  {
+    "document": "app-secure-href-14",
+    "title": "wss href (invalid)",
+    "url": "wss://example.com",
+    "valid": false
+  },
+  {
+    "document": "app-secure-href-15",
+    "title": "data href (MIME-type svg) (invalid)",
+    "url": "data:image/svg+xml;base64,dGVzdA==",
+    "valid": false
+  },
+  {
+    "document": "app-secure-href-16",
+    "title": "data href (MIME-type png) with invalid base64 (invalid)",
+    "url": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA",
+    "valid": false
+  }
+]

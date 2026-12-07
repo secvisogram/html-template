@@ -108,7 +108,7 @@ describe('HTMLTemplate2_0 (end-to-end with enrichDocumentV2_0 + renderMarkdown)'
     expect(html).toContain('<strong>Important</strong>')
   })
 
-  it('HTML-escapes the document title (not a markdown field, double-brace interpolated)', () => {
+  it('HTML-escapes the document title (not a markdown field, so escaped by default)', () => {
     const doc = structuredClone(minimalV2_0Doc)
     doc.document.title = '<script>alert(1)</script>'
     const { document: enriched } = enrichDocumentV2_0(doc)
@@ -149,9 +149,9 @@ describe('HTMLTemplate2_0 (end-to-end with enrichDocumentV2_0 + renderMarkdown)'
     // field, and enrichDocument copies it into `group_ids[].name` on every
     // remediation/threat that references that group - but that's a plain
     // string copy, not a shared reference, so it used to need its own
-    // markdown field entry (it didn't have one) and its own {{{triple-brace}}}
-    // template interpolation (it was double-brace, which would otherwise
-    // double-escape the now-rendered HTML into literal `&lt;p&gt;...` text).
+    // markdown field entry (it didn't have one) and its own `| raw` output
+    // in the template (it was escaped, which would otherwise double-escape
+    // the now-rendered HTML into literal `&lt;p&gt;...` text).
     const doc = /** @type {any} */ (structuredClone(minimalV2_0Doc))
     doc.product_tree = {
       product_groups: [
@@ -273,8 +273,7 @@ describe('HTMLTemplate2_1 (end-to-end with enrichDocumentV2_1)', () => {
 
     expect(html).toContain('CVSS Version')
     expect(html).toContain('4.0')
-    // `/` is HTML-escaped by Mustache's double-brace interpolation.
-    expect(html).toContain('CVSS:4.0&#x2F;TEST-VECTOR')
+    expect(html).toContain('CVSS:4.0/TEST-VECTOR')
     expect(html).toContain('9.8')
     expect(html).toContain('Affected Product')
   })
@@ -348,10 +347,8 @@ describe('HTMLTemplate2_1 (CSAF 2.1 specific content)', () => {
       expect(html).toContain('Call <strong>us</strong> anytime')
       expect(html).toContain('<a href="mailto:psirt@example.com">')
       expect(html).toContain('psirt@example.com</a>')
-      expect(html).toContain(
-        'href="https:&#x2F;&#x2F;example.com&#x2F;contact"',
-      )
-      expect(html).toContain('href="https:&#x2F;&#x2F;example.com&#x2F;key"')
+      expect(html).toContain('href="https://example.com/contact"')
+      expect(html).toContain('href="https://example.com/key"')
     })
 
     it('renders a contact with only some fields set', () => {
@@ -665,7 +662,7 @@ describe('HTMLTemplate2_1 (CSAF 2.1 specific content)', () => {
       expect(html).toContain('EPSS: probability 0.12, percentile 0.85')
       expect(html).toContain('Exploitation: PoC, A')
       expect(html).toContain('For products: Rated Product')
-      expect(html).toContain('href="https:&#x2F;&#x2F;example.com&#x2F;source"')
+      expect(html).toContain('href="https://example.com/source"')
     })
 
     it('does not render a metrics section for CVSS-only metrics', () => {
@@ -700,4 +697,39 @@ describe('HTMLTemplate2_1 (CSAF 2.1 specific content)', () => {
     expect(html).toContain('TLP:AMBER+STRICT')
     expect(html).toContain('Name: SG Name')
   })
+})
+
+describe('fields that are missing from a nested object', () => {
+  // Regression tests: with Mustache, a missing field was looked up in the
+  // enclosing object, so these repeated the parent's value.
+  const titledVulnerability = {
+    title: 'The Vulnerability',
+    notes: [{ category: 'description', text: 'a note without a title' }],
+    remediations: [
+      {
+        category: 'vendor_fix',
+        details: 'The Remediation Details',
+        restart_required: {},
+      },
+    ],
+  }
+
+  it.each([
+    ['2.0', enrichDocumentV2_0, HTMLTemplate2_0, minimalV2_0Doc],
+    ['2.1', enrichDocumentV2_1, HTMLTemplate2_1, minimalV2_1Doc],
+  ])(
+    'are not filled in from the parent object in the CSAF %s template',
+    (_version, enrich, template, minimalDoc) => {
+      const doc = /** @type {any} */ (structuredClone(minimalDoc))
+      doc.vulnerabilities = [structuredClone(titledVulnerability)]
+      const { document: enriched } = enrich(doc)
+      const html = template({ document: renderMarkdown(enriched) })
+
+      // Once as the heading of the vulnerability, not again as a note title.
+      expect(html.match(/The Vulnerability/g)).toHaveLength(1)
+      // Once as the remediation's details, not again as the restart details.
+      expect(html.match(/The Remediation Details/g)).toHaveLength(1)
+      expect(html).toContain('Restart required: <b></b>')
+    },
+  )
 })

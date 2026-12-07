@@ -11,14 +11,6 @@ describe('enrichDocumentV2_0', () => {
     expect(doc).toEqual({ document: {}, vulnerabilities: [] })
   })
 
-  it('attaches the mustache lambda helpers to the returned document', () => {
-    const { document } = enrichDocumentV2_0({ document: {} })
-    expect(document.removeTrailingComma).toBeTypeOf('function')
-    expect(document.upperCase).toBeTypeOf('function')
-    expect(document.replaceUnderscores).toBeTypeOf('function')
-    expect(document.secureHref).toBeTypeOf('function')
-  })
-
   describe('max_base_score', () => {
     it('is the highest cvss_v3 baseScore across all vulnerabilities/scores', () => {
       const { document } = enrichDocumentV2_0({
@@ -435,12 +427,6 @@ describe('enrichDocumentV2_1', () => {
         cvssVersion: '3.1',
       },
     ])
-  })
-
-  it('attaches the mustache lambda helpers to the returned document', () => {
-    const { document } = enrichDocumentV2_1({ document: {} })
-    expect(document.removeTrailingComma).toBeTypeOf('function')
-    expect(document.secureHref).toBeTypeOf('function')
   })
 
   it('resolves product names from full_product_names, both in product_tree and product_status', () => {
