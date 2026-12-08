@@ -118,9 +118,8 @@ Output is HTML-escaped by default. Fields that were already rendered to HTML
 
 The library has no dependency on Node.js built-in modules, so it also runs in
 engines that only provide npm package resolution, such as GraalJS embedded in
-a Java application: install it with `npm install` and `import` it from a
-module. (Use the JavaScript context option `js.commonjs-require-cwd` or load
-your module from the directory that contains `node_modules`.)
+a Java application. Install it with `npm install` and `import` it from an ES
+module (`.mjs`, or a source with MIME type `application/javascript+module`).
 
 ### Template contract and filters
 
