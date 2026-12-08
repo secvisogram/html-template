@@ -104,15 +104,117 @@ left untouched, even if they happen to contain markdown-like syntax.
 If a field's content doesn't actually use any markdown syntax, it's left as
 plain text rather than being wrapped in a `<p>` tag.
 
-### `HTMLTemplate2_0({ document })` / `HTMLTemplate2_1({ document })`
+### `HTMLTemplate2_0({ document, template?, variables?, renderLimit? })` / `HTMLTemplate2_1({ document, template?, variables?, renderLimit? })`
 
 Renders the enriched (and markdown-processed) document into a complete HTML
 document string, using the bundled [Liquid](https://liquidjs.com/) template
-for that CSAF version. The rendering is synchronous. There is currently no way
-to supply a custom template.
+for that CSAF version. The rendering is synchronous.
 
 Output is HTML-escaped by default. Fields that were already rendered to HTML
 (by `renderMarkdown`) are output unescaped with the `raw` filter.
+
+- **`template`** (optional) - a Liquid template string that fully replaces the
+  bundled template. Omit it to use the bundled template. See
+  [Custom templates](#custom-templates).
+- **`variables`** (optional) - a plain JSON object with data from the host
+  that a custom template can output, such as a logo. See
+  [Template variables](#template-variables). The bundled templates ignore it.
+- **`renderLimit`** (optional) - the time limit for rendering, in
+  milliseconds, passed to the template engine as its `renderLimit`. A template
+  that runs longer (for example an endless loop) stops with an ordinary
+  `Error` whose message says that the render limit was exceeded. There is no
+  limit when it is omitted. It applies to bundled and custom templates alike.
+  It is a time limit only, not a memory limit: a template that builds a huge
+  string ends with its own `Error` (for example `Invalid string length`).
+
+### Custom templates
+
+```js
+const html = HTMLTemplate2_1({
+  document: parsed,
+  template: `<h1>{{ document.title }}</h1>{{ document.notes_summary[0].text | raw }}`,
+  variables: { footer: 'Acme Security Team' },
+  renderLimit: 10_000,
+})
+```
+
+A custom template is one self-contained Liquid string:
+
+- It can use everything in the [template contract](#template-contract-and-filters):
+  all enriched document fields, the custom filters and the
+  [template variables](#template-variables). It can also use the
+  [unstable template resources](#unstable-template-resources) below.
+- It cannot bring partials of its own and has no access to the filesystem:
+  `{% render %}` and `{% include %}` only find the library's partials.
+- Output is escaped by default. Use `| raw` for values that already are HTML
+  (such as markdown fields) and, deliberately, nowhere else.
+- It must fit the CSAF version of the document. Nothing checks this: fields
+  that do not exist in the document render as empty.
+- **Custom templates are trusted input.** Liquid has loops and conditions, and
+  there is no sandbox. `renderLimit` only stops runaway templates; do not
+  render templates from untrusted sources.
+- A custom template is parsed on every call; only the bundled templates are
+  parsed once. The cost is small, but keep it in mind when you render many
+  documents with the same template.
+
+A template that cannot be parsed (unclosed tag, unknown tag or filter, ...)
+throws an `InvalidTemplateError`, exported from the package. Its `message` is
+the Liquid message including the position, for example
+`tag "nope" not found, line:2, col:1`; `line` and `column` (1-based) carry the
+same position, and `cause` is the original Liquid error. Any other failure
+while rendering, including exceeding `renderLimit`, is an ordinary `Error`.
+
+```js
+import { InvalidTemplateError } from '@secvisogram/html-template'
+
+try {
+  HTMLTemplate2_0({ document: parsed, template })
+} catch (error) {
+  if (error instanceof InvalidTemplateError) {
+    console.error(`invalid template at line ${error.line}: ${error.message}`)
+  } else {
+    throw error
+  }
+}
+```
+
+#### Template variables
+
+`variables` is data that the host supplies outside the CSAF document, for
+example a company logo. A custom template reads it only as `variables`:
+
+```liquid
+<img src="{{ variables.logo }}" alt="Logo">
+<footer>{{ variables.footer }}</footer>
+```
+
+- It is never merged into the root of the document data, so a variable named
+  like a CSAF field (`document`, `vulnerabilities`, ...) is only reachable as
+  `variables.document` and cannot change the document.
+- Without `variables`, `variables` is an empty object.
+- Output is escaped like everything else; use `| raw` for HTML that the host
+  prepared itself. The values are trusted host data and are not sanitised.
+- Pass a logo as a ready-made data URI string such as
+  `data:image/png;base64,...`. A base64 data URI is output unchanged, and no
+  filter is needed. A data URI that is not base64, such as
+  `data:image/svg+xml;utf8,<svg ...>`, contains `<`, `"` and `&`, which the
+  default escaping changes. Use base64, or `| raw` if you trust the value.
+- Variables are part of the [template contract](#template-contract-and-filters).
+
+#### Unstable template resources
+
+The stylesheets of the bundled templates are available as the partials
+`_gutenberg_css`, `_modern_css` and `_preview_css`. They output the bare CSS,
+so put them inside your own `<style>` tags:
+
+```liquid
+<style>{% render '_gutenberg_css' %}</style>
+<style>{% render '_modern_css' %}</style>
+<style>{% render '_preview_css' %}</style>
+```
+
+Like all underscore-prefixed partials, they are **unstable**: their names and
+content are not part of the template contract and may change in any release.
 
 ### Running in embedded JavaScript engines
 
@@ -128,7 +230,10 @@ The data a template can rely on is the enriched document (the return value of
 fields themselves plus the added fields described
 [above](#enrichdocumentv2_0document--enrichdocumentv2_1document), such as the
 per-category `notes_*`, `remediations_*` and `threats_*` lists and
-`max_base_score`. It can also rely on these filters, which are registered on the template engine:
+`max_base_score`, and the [template variables](#template-variables).
+
+A template can also rely on these filters, which are registered on the
+template engine:
 
 - **`secure_href`** - turns a URL into an `href="..."` attribute, or into
   nothing if the URL's scheme (or, for `data:` URLs, MIME type) is not on an
@@ -148,11 +253,6 @@ CSAF's `snake_case` category enum values), these are all a template needs.
 The bundled templates also use partials (`_remediation`, `_url`, ...). Their
 names start with an underscore because they are not part of the contract: they
 may change in any release.
-
-## Known limitations
-
-- Templates are not customisable - `HTMLTemplate2_0`/`HTMLTemplate2_1`
-  always use the bundled template.
 
 ## Rendered HTML output
 
