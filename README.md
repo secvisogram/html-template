@@ -104,7 +104,7 @@ left untouched, even if they happen to contain markdown-like syntax.
 If a field's content doesn't actually use any markdown syntax, it's left as
 plain text rather than being wrapped in a `<p>` tag.
 
-### `HTMLTemplate2_0({ document, template?, renderLimit? })` / `HTMLTemplate2_1({ document, template?, renderLimit? })`
+### `HTMLTemplate2_0({ document, template?, variables?, renderLimit? })` / `HTMLTemplate2_1({ document, template?, variables?, renderLimit? })`
 
 Renders the enriched (and markdown-processed) document into a complete HTML
 document string, using the bundled [Liquid](https://liquidjs.com/) template
@@ -116,6 +116,9 @@ Output is HTML-escaped by default. Fields that were already rendered to HTML
 - **`template`** (optional) - a Liquid template string that fully replaces the
   bundled template. Omit it to use the bundled template. See
   [Custom templates](#custom-templates).
+- **`variables`** (optional) - a plain JSON object with data from the host
+  that a custom template can output, such as a logo. See
+  [Template variables](#template-variables). The bundled templates ignore it.
 - **`renderLimit`** (optional) - the time limit for rendering, in
   milliseconds, passed to the template engine as its `renderLimit`. A template
   that runs longer (for example an endless loop) stops with an ordinary
@@ -128,6 +131,7 @@ Output is HTML-escaped by default. Fields that were already rendered to HTML
 const html = HTMLTemplate2_1({
   document: parsed,
   template: `<h1>{{ document.title }}</h1>{{ document.notes_summary[0].text | raw }}`,
+  variables: { footer: 'Acme Security Team' },
   renderLimit: 10_000,
 })
 ```
@@ -135,7 +139,8 @@ const html = HTMLTemplate2_1({
 A custom template is one self-contained Liquid string:
 
 - It can use everything in the [template contract](#template-contract-and-filters):
-  all enriched document fields and the custom filters. It can also use the
+  all enriched document fields, the custom filters and the
+  [template variables](#template-variables). It can also use the
   [unstable template resources](#unstable-template-resources) below.
 - It cannot bring partials of its own and has no access to the filesystem:
   `{% render %}` and `{% include %}` only find the library's partials.
@@ -168,6 +173,26 @@ try {
 }
 ```
 
+#### Template variables
+
+`variables` is data that the host supplies outside the CSAF document, for
+example a company logo. A custom template reads it only as `variables`:
+
+```liquid
+<img src="{{ variables.logo }}" alt="Logo">
+<footer>{{ variables.footer }}</footer>
+```
+
+- It is never merged into the root of the document data, so a variable named
+  like a CSAF field (`document`, `vulnerabilities`, ...) is only reachable as
+  `variables.document` and cannot change the document.
+- Without `variables`, `variables` is an empty object.
+- Output is escaped like everything else; use `| raw` for HTML that the host
+  prepared itself. The values are trusted host data and are not sanitised.
+- Pass a logo as a ready-made data URI string such as
+  `data:image/png;base64,...`. It is output unchanged, and no filter is needed.
+- Variables are part of the [template contract](#template-contract-and-filters).
+
 #### Unstable template resources
 
 The stylesheets of the bundled templates are available as the partials
@@ -197,7 +222,7 @@ The data a template can rely on is the enriched document (the return value of
 fields themselves plus the added fields described
 [above](#enrichdocumentv2_0document--enrichdocumentv2_1document), such as the
 per-category `notes_*`, `remediations_*` and `threats_*` lists and
-`max_base_score`. It can also rely on these filters, which are registered on the template engine:
+`max_base_score`, and the [template variables](#template-variables). It can also rely on these filters, which are registered on the template engine:
 
 - **`secure_href`** - turns a URL into an `href="..."` attribute, or into
   nothing if the URL's scheme (or, for `data:` URLs, MIME type) is not on an

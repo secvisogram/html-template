@@ -240,3 +240,55 @@ describe('a template for one CSAF version', () => {
     expect(HTMLTemplate2_1({ document: enriched2_0('y'), template })).toBe('y:')
   })
 })
+
+describe.each(versions)('CSAF %s template variables', (_, render, enrich) => {
+  it('are read as `variables`, escaped unless the template uses | raw', () => {
+    const html = render({
+      document: enrich(),
+      template: '{{ variables.note }}|{{ variables.note | raw }}',
+      variables: { note: '<b>hi</b>' },
+    })
+
+    expect(html).toBe('&lt;b&gt;hi&lt;/b&gt;|<b>hi</b>')
+  })
+
+  it('output a data URI unchanged', () => {
+    const logo = 'data:image/png;base64,iVBORw0KGgo+/8AAAANSUhEUg==='
+
+    const html = render({
+      document: enrich(),
+      template: '<img src="{{ variables.logo }}">',
+      variables: { logo },
+    })
+
+    expect(html).toBe(`<img src="${logo}">`)
+  })
+
+  it('are never merged into the root and cannot change the document data', () => {
+    const html = render({
+      document: enrich('Real Title'),
+      template:
+        '{{ document.title }}|{{ vulnerabilities.size }}|{{ variables.document.title }}',
+      variables: { document: { title: 'Fake' }, vulnerabilities: [1, 2, 3] },
+    })
+
+    expect(html).toBe('Real Title|1|Fake')
+  })
+
+  it('are empty without `variables`', () => {
+    const html = render({
+      document: enrich(),
+      template: '[{{ variables.logo }}]{{ variables | json }}',
+    })
+
+    expect(html).toBe('[]{}')
+  })
+
+  it('do not change the bundled template', () => {
+    const document = enrich()
+
+    expect(render({ document, variables: { logo: 'x', document: 'y' } })).toBe(
+      render({ document }),
+    )
+  })
+})
