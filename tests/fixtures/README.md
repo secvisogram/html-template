@@ -8,5 +8,5 @@
   (`pr13-*`: involvement, contacts, scopes, metrics, ...).
 - `baseline/` - the HTML the Mustache implementation produced for each
   document, as of the CSAF 2.0/2.1 template split (pull request #13) (`<doc>.<csaf version>.html`),
-  with the content of `<style>` tags emptied. They are frozen and must not be
+  including the inlined stylesheets. They are frozen and must not be
   regenerated: they are what the Liquid implementation is compared against.

@@ -9,9 +9,13 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml(a)).toBe(normalizeHtml(b))
   })
 
-  it('ignores whitespace between two tags', () => {
-    expect(normalizeHtml('<ul>\n  <li>a</li>\n  <li>b</li>\n</ul>')).toBe(
-      normalizeHtml('<ul><li>a</li><li>b</li></ul>'),
+  it('does not ignore whitespace between two tags', () => {
+    // These render differently (a space between inline elements).
+    expect(normalizeHtml('<b>a</b> <i>b</i>')).not.toBe(
+      normalizeHtml('<b>a</b><i>b</i>'),
+    )
+    expect(normalizeHtml('<ul>\n  <li>a</li>\n</ul>')).not.toBe(
+      normalizeHtml('<ul><li>a</li></ul>'),
     )
   })
 
@@ -46,12 +50,9 @@ describe('normalizeHtml', () => {
     expect(normalizeHtml('&lt;')).not.toBe(normalizeHtml('<'))
   })
 
-  it('ignores the content of <style> tags but not their presence', () => {
-    expect(normalizeHtml('<style>a { b: c }</style><p>x</p>')).toBe(
-      normalizeHtml('<style>d { e: f }</style><p>x</p>'),
-    )
-    expect(normalizeHtml('<style>a</style><p>x</p>')).not.toBe(
-      normalizeHtml('<p>x</p>'),
+  it('does not ignore the content of <style> tags', () => {
+    expect(normalizeHtml('<style>a { b: c }</style>')).not.toBe(
+      normalizeHtml('<style>d { e: f }</style>'),
     )
   })
 })
