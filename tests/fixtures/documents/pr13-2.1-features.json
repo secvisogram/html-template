@@ -1,0 +1,274 @@
+{
+  "document": {
+    "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+    "category": "csaf_base",
+    "csaf_version": "2.1",
+    "distribution": {
+      "tlp": {
+        "label": "AMBER+STRICT"
+      },
+      "sharing_group": {
+        "id": "SG-<1>",
+        "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+      }
+    },
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "namespace": "https://example.com",
+      "contact": {
+        "details": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+        "email": "a&b@example.com",
+        "url": "https://example.com/c?a=b&c=\"d\"",
+        "public_openpgp_key_url": "https://example.com/key"
+      }
+    },
+    "tracking": {
+      "id": "ID-<1>",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2024-01-01T00:00:00Z",
+      "current_release_date": "2024-01-01T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2024-01-01T00:00:00Z",
+          "number": "1",
+          "summary": "Initial"
+        }
+      ]
+    },
+    "license_expression": "MIT OR \"Apache-2.0\" <x>",
+    "notes": [
+      {
+        "category": "general",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+        "product_ids": ["P1"],
+        "group_ids": ["G1"]
+      },
+      {
+        "category": "summary",
+        "title": "plain",
+        "text": "no scope"
+      }
+    ],
+    "involvement": {
+      "entities": [
+        {
+          "entity_id": "EID-1",
+          "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "category": "vendor",
+          "contact": {
+            "details": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+            "email": "e@example.com",
+            "url": "https://example.com/e",
+            "public_openpgp_key_url": "https://example.com/k"
+          }
+        },
+        {
+          "entity_id": "EID-2",
+          "category": "reporting_authority"
+        }
+      ],
+      "entity_groups": [
+        {
+          "entity_group_id": "EGID-1",
+          "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "summary": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+          "entity_ids": ["EID-1", "EID-2"]
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "AID-1",
+          "category": "fix_release",
+          "status": "completed",
+          "date": "2024-03-03T00:00:00Z",
+          "acting_entity_refs": ["EID-1"],
+          "receiving_entity_refs": ["EGID-1"],
+          "dl_vuln_ids": ["DLV-<1>", "DLV-2"],
+          "referenced_action_ids": ["AID-0", "AID-9"],
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "summary": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+        },
+        {
+          "action_id": "AID-2",
+          "category": "other",
+          "status": "in_progress",
+          "date": "2024-03-04T00:00:00Z"
+        }
+      ]
+    }
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "product_id": "P1",
+        "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+      },
+      {
+        "product_id": "P2",
+        "name": "P/2=2"
+      },
+      {
+        "product_id": "P3",
+        "name": "Unknown <u>"
+      }
+    ],
+    "product_groups": [
+      {
+        "group_id": "G1",
+        "summary": "**Group** <u>u</u>",
+        "product_ids": ["P1"]
+      }
+    ],
+    "product_paths": [
+      {
+        "beginning_product_reference": "P1",
+        "subpaths": [],
+        "full_product_name": {
+          "product_id": "P4",
+          "name": "Path <b>"
+        }
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "cve": "CVE-2024-0001",
+      "dl_vuln_id": "DLV-<1>",
+      "disclosure_date": "2024-01-01T00:00:00Z",
+      "notes": [
+        {
+          "category": "description",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"]
+        },
+        {
+          "category": "general",
+          "title": "plain note",
+          "text": "no scope"
+        }
+      ],
+      "ids": [
+        {
+          "system_name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "BUG-<1>",
+          "product_ids": ["P1"]
+        },
+        {
+          "system_name": "Other",
+          "text": "GLOBAL-ID"
+        },
+        {
+          "system_name": "G",
+          "text": "BUG-G",
+          "group_ids": ["G1"]
+        }
+      ],
+      "first_known_exploitation_dates": [
+        {
+          "exploitation_date": "2024-02-02T00:00:00Z",
+          "date": "2024-02-03T00:00:00Z",
+          "product_ids": ["P1", "P2"]
+        },
+        {
+          "exploitation_date": "2024-02-04T00:00:00Z",
+          "date": "2024-02-05T00:00:00Z",
+          "group_ids": ["G1"]
+        },
+        {
+          "exploitation_date": "2024-02-06T00:00:00Z",
+          "date": "2024-02-07T00:00:00Z"
+        }
+      ],
+      "product_status": {
+        "known_affected": ["P1", "P2"],
+        "unknown": ["P3", "P4"],
+        "under_investigation": ["P3"]
+      },
+      "remediations": [
+        {
+          "category": "fix_planned",
+          "details": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d"
+        },
+        {
+          "category": "optional_patch",
+          "details": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+          "product_ids": ["P2"]
+        },
+        {
+          "category": "vendor_fix",
+          "details": "**bold** <script>alert(2)</script> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)",
+          "product_ids": ["P1"]
+        }
+      ],
+      "metrics": [
+        {
+          "products": ["P1", "P2"],
+          "source": "https://example.com/src?a=b&c=d",
+          "content": {
+            "qualitative_severity_rating": "high",
+            "epss": {
+              "probability": "0.12",
+              "percentile": "0.85",
+              "timestamp": "2024-01-01T00:00:00Z"
+            },
+            "ssvc_v2": {
+              "timestamp": "2024-01-02T00:00:00Z",
+              "schemaVersion": "2.0.0",
+              "selections": [
+                {
+                  "namespace": "ssvc",
+                  "key": "E",
+                  "version": "1.1.0",
+                  "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+                  "values": [
+                    {
+                      "key": "P",
+                      "name": "PoC <b>"
+                    },
+                    {
+                      "key": "A"
+                    }
+                  ]
+                },
+                {
+                  "namespace": "ssvc",
+                  "key": "X",
+                  "version": "1.0.0",
+                  "values": [
+                    {
+                      "key": "N"
+                    }
+                  ]
+                }
+              ]
+            },
+            "cvss_v3": {
+              "version": "3.1",
+              "baseScore": 9.8,
+              "baseSeverity": "CRITICAL",
+              "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+            }
+          }
+        },
+        {
+          "products": ["P1"],
+          "content": {
+            "qualitative_severity_rating": "low"
+          }
+        }
+      ]
+    }
+  ]
+}

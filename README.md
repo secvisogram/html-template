@@ -2,7 +2,7 @@
 
 A JavaScript library for rendering [CSAF](https://oasis-open.github.io/csaf-documentation/)
 (Common Security Advisory Framework) documents (versions 2.0 and 2.1) to HTML,
-using the same Mustache templates as [Secvisogram](https://github.com/secvisogram/secvisogram).
+using the same [Liquid](https://liquidjs.com/) templates as [Secvisogram](https://github.com/secvisogram/secvisogram).
 
 It is used by [`@secvisogram/cli`](https://github.com/secvisogram/cli) to
 render CSAF documents from the command line, and by the Secvisogram web app
@@ -67,7 +67,7 @@ const html = HTMLTemplate2_1({ document: parsed })
 
 Takes a raw, parsed CSAF 2.0 or 2.1 document (a plain object, as produced by
 `JSON.parse`) and returns `{ document }`, a deep-cloned copy enriched with
-the extra, denormalised data the Mustache templates rely on - for example:
+the extra, denormalised data the templates rely on - for example:
 
 - resolving `product_id`/`group_id` references (in `product_status`,
   `remediations`, `threats`, `product_groups`, ...) to include the
@@ -80,8 +80,6 @@ the extra, denormalised data the Mustache templates rely on - for example:
   `remediations`/`threats` into per-category buckets (e.g.
   `notes_summary`, `remediations_vendor_fix`, `threats_impact`, ...), sorted
   by date where applicable
-- attaching the [Mustache lambda helpers](#mustache-lambda-helpers) the
-  templates use, as properties on the returned document
 
 The original input document is not mutated.
 
@@ -109,27 +107,47 @@ plain text rather than being wrapped in a `<p>` tag.
 ### `HTMLTemplate2_0({ document })` / `HTMLTemplate2_1({ document })`
 
 Renders the enriched (and markdown-processed) document into a complete HTML
-document string, using the bundled Mustache template for that CSAF version.
-There is currently no way to supply a custom template.
+document string, using the bundled [Liquid](https://liquidjs.com/) template
+for that CSAF version. The rendering is synchronous. There is currently no way
+to supply a custom template.
 
-### Mustache lambda helpers
+Output is HTML-escaped by default. Fields that were already rendered to HTML
+(by `renderMarkdown`) are output unescaped with the `raw` filter.
 
-`enrichDocumentV2_0`/`enrichDocumentV2_1` attach four
-[Mustache lambdas](https://github.com/janl/mustache.js#lambdas) onto the
-returned document, which the bundled templates invoke as e.g.
-`{{#secureHref}}{{someUrl}}{{/secureHref}}`:
+### Running in embedded JavaScript engines
 
-- **`secureHref`** - only emits an `href="..."` attribute if the URL's
-  scheme (or, for `data:` URLs, MIME type) is on an allow-list
-  (`#`, `mailto:`, `tel:`, `http(s):`, `ftp:`, and base64-encoded
-  `image/png`, `image/jpeg`, or `image/gif` data URIs); otherwise renders
-  nothing. This is a deliberate defense against untrusted advisory content
-  (e.g. `javascript:` URLs) ending up as clickable links.
-- **`upperCase`** - capitalises the first character of the rendered text.
-- **`replaceUnderscores`** - replaces all `_` with spaces (e.g. for
-  CSAF's `snake_case` category enum values).
-- **`removeTrailingComma`** - strips a trailing comma from the rendered
-  text (for comma-joined lists built with a trailing separator).
+The library has no dependency on Node.js built-in modules, so it also runs in
+engines that only provide npm package resolution, such as GraalJS embedded in
+a Java application. Install it with `npm install` and `import` it from an ES
+module (`.mjs`, or a source with MIME type `application/javascript+module`).
+
+### Template contract and filters
+
+The data a template can rely on is the enriched document (the return value of
+`enrichDocumentV2_0`/`enrichDocumentV2_1`, after `renderMarkdown`): the CSAF
+fields themselves plus the added fields described
+[above](#enrichdocumentv2_0document--enrichdocumentv2_1document), such as the
+per-category `notes_*`, `remediations_*` and `threats_*` lists and
+`max_base_score`. It can also rely on these filters, which are registered on the template engine:
+
+- **`secure_href`** - turns a URL into an `href="..."` attribute, or into
+  nothing if the URL's scheme (or, for `data:` URLs, MIME type) is not on an
+  allow-list (`#`, `mailto:`, `tel:`, `http(s):`, `ftp:`, and base64-encoded
+  `image/png`, `image/jpeg`, or `image/gif` data URIs). The URL is
+  HTML-escaped. This is a deliberate defense against untrusted advisory
+  content (e.g. `javascript:` URLs) ending up as clickable links. It returns
+  HTML, so use it as `<a {{ url | secure_href | raw }}>`.
+- **`upper_first`** - capitalises the first character and leaves the rest
+  unchanged (Liquid's built-in `capitalize` lowercases the rest).
+- **`remove_trailing_comma`** - removes the last comma from the text (for
+  comma-joined lists built with a trailing separator).
+
+Together with Liquid's built-in filters (for example `replace: "_", " "` for
+CSAF's `snake_case` category enum values), these are all a template needs.
+
+The bundled templates also use partials (`_remediation`, `_url`, ...). Their
+names start with an underscore because they are not part of the contract: they
+may change in any release.
 
 ## Known limitations
 

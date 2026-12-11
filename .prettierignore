@@ -1,3 +1,4 @@
 /dist
 /coverage
 /lib/css
+/tests/fixtures/baseline

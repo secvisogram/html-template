@@ -1,0 +1,311 @@
+{
+  "document": {
+    "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+    "category": "csaf_base",
+    "csaf_version": "2.0",
+    "distribution": {
+      "tlp": {
+        "label": "WHITE"
+      }
+    },
+    "lang": "en",
+    "publisher": {
+      "category": "vendor",
+      "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "namespace": "https://example.com/?a=b&c=<d>"
+    },
+    "tracking": {
+      "id": "ID-<1>",
+      "status": "final",
+      "version": "1",
+      "initial_release_date": "2024-01-01T00:00:00Z",
+      "current_release_date": "2024-01-01T00:00:00Z",
+      "revision_history": [
+        {
+          "date": "2024-01-01T00:00:00Z",
+          "number": "1",
+          "summary": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+        }
+      ],
+      "generator": {
+        "engine": {
+          "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "version": "<1>"
+        },
+        "date": "2024-01-01T00:00:00Z"
+      }
+    },
+    "notes": [
+      {
+        "category": "summary",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "description",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "details",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "faq",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "general",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "legal_disclaimer",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "other",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      },
+      {
+        "category": "legal_disclaimer",
+        "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "text": "**bold** <script>alert(2)</script> <img src=x onerror=alert(3)> [l](javascript:alert(4)) [ok](https://example.com/a?b=c&d=e)"
+      }
+    ],
+    "references": [
+      {
+        "category": "external",
+        "summary": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "url": "https://example.com/a?b=c&d=\"e\""
+      },
+      {
+        "category": "external",
+        "summary": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "url": "javascript:alert(1)"
+      },
+      {
+        "category": "external",
+        "summary": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "url": "mailto:a@b.c"
+      },
+      {
+        "category": "external",
+        "summary": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "url": "#frag"
+      }
+    ],
+    "acknowledgments": [
+      {
+        "names": ["<script>alert(1)</script> & \"q\" 's' `b` a=b /p", "B, C"],
+        "organization": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+        "summary": "**s** <b>x</b>",
+        "urls": ["https://example.com/?a=b", "javascript:x"]
+      }
+    ]
+  },
+  "product_tree": {
+    "full_product_names": [
+      {
+        "product_id": "P1",
+        "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+      },
+      {
+        "product_id": "P2",
+        "name": "P/2=2"
+      }
+    ],
+    "product_groups": [
+      {
+        "group_id": "G1",
+        "summary": "**Group** <u>u</u>",
+        "product_ids": ["P1"]
+      }
+    ]
+  },
+  "vulnerabilities": [
+    {
+      "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+      "cve": "CVE-2024-0001",
+      "cwe": {
+        "id": "CWE-79",
+        "name": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p"
+      },
+      "notes": [
+        {
+          "category": "description",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "details",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "faq",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "general",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "legal_disclaimer",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "summary",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        },
+        {
+          "category": "other",
+          "title": "<script>alert(1)</script> & \"q\" 's' `b` a=b /p",
+          "text": "**v** <script>1</script>"
+        }
+      ],
+      "product_status": {
+        "known_affected": ["P1", "P2"],
+        "fixed": ["P2"]
+      },
+      "remediations": [
+        {
+          "category": "vendor_fix",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        },
+        {
+          "category": "workaround",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        },
+        {
+          "category": "mitigation",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        },
+        {
+          "category": "none_available",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        },
+        {
+          "category": "no_fix_planned",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        },
+        {
+          "category": "optional_patch",
+          "details": "**r** <i>i</i> `c`",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"],
+          "url": "https://example.com/fix?a=b&c=d",
+          "entitlements": ["**e** <x>"],
+          "restart_required": {
+            "category": "machine",
+            "details": "**rr** <x>"
+          }
+        }
+      ],
+      "threats": [
+        {
+          "category": "impact",
+          "details": "**t** <i>i</i>",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"]
+        },
+        {
+          "category": "exploit_status",
+          "details": "**t** <i>i</i>",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"]
+        },
+        {
+          "category": "target_set",
+          "details": "**t** <i>i</i>",
+          "date": "2024-01-02T00:00:00Z",
+          "product_ids": ["P1"],
+          "group_ids": ["G1"]
+        }
+      ],
+      "references": [
+        {
+          "category": "external",
+          "summary": "**s** <b>",
+          "url": "https://example.com/r?a=b"
+        }
+      ],
+      "acknowledgments": [
+        {
+          "names": ["N1", "N2"],
+          "organization": "Org <o>",
+          "summary": "s",
+          "urls": ["https://example.com"]
+        }
+      ],
+      "scores": [
+        {
+          "products": ["P1"],
+          "cvss_v3": {
+            "version": "3.1",
+            "baseScore": 9.8,
+            "baseSeverity": "CRITICAL",
+            "vectorString": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H"
+          }
+        }
+      ],
+      "metrics": []
+    }
+  ]
+}

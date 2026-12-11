@@ -11,7 +11,7 @@ export default defineConfig({
         'dist/**',
         // Pure re-export "barrel" file, no logic of its own.
         'index.js',
-        // Vendored/generated data (Mustache template strings, CSS).
+        // Vendored/generated data (Liquid template strings, CSS).
         'lib/templates/**',
         'lib/css/**',
       ],
