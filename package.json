@@ -1,6 +1,6 @@
 {
   "name": "@secvisogram/html-template",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "HTML/PDF template rendering for CSAF advisories",
   "keywords": [
     "CSAF",
